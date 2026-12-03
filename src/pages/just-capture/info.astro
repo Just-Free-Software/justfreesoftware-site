@@ -44,9 +44,111 @@ import Layout from "../../layouts/Layout.astro";
             the time and your location.
         </li>
     </ol>
+
+    <h2>In More Detail</h2>
+
+    <h3>Recording</h3>
     <p>
-        Clips also stay on your phone. If you lose your connection, the app
-        keeps recording and tries the upload again later.
+        Recording only happens while Just Capture is open on your screen.
+        Switching to another app, locking your phone, or something else taking
+        over the camera (like a phone call) stops the recording. The clips
+        recorded up to that point are kept, so check the app afterward and
+        start again if you need to.
+    </p>
+    <p>
+        On iPhone, if the app is closed suddenly while recording, it tries to
+        save what it can of the unfinished clip the next time you open it.
+    </p>
+
+    <h3>Uploads and Retries</h3>
+    <p>
+        Every clip is saved on your phone first, then uploaded. If an upload
+        fails, the app waits and tries again. It waits 5 seconds after the
+        first failure and doubles the wait each time, up to 20 minutes. After
+        that it keeps trying every 20 minutes for as long as the app is
+        running, and never gives up. The same goes for notification emails.
+        Failures while you have no connection don't count as tries: the app
+        waits for the connection to come back and tries again within a few
+        seconds of it returning.
+    </p>
+    <p>
+        If a clip or email still hasn't gone through after 10 tries, My Clips
+        marks it as still trying and shows the last error. That usually means
+        something needs your attention, like signing back in. Tap Retry to
+        try again straight away.
+    </p>
+    <p>
+        <strong>Your phone may stop the app in the background.</strong> To
+        save battery, iPhone and Android pause or close apps you aren't using.
+    </p>
+    <ul>
+        <li>
+            <strong>iPhone:</strong> the app hands uploads to iOS, which can
+            finish them even after you leave the app. This stops if you
+            force-close Just Capture by swiping it away. Uploads then wait
+            until you open the app again.
+        </li>
+        <li>
+            <strong>Android:</strong> uploads run only while the app is
+            running. If Android closes the app, or you do, uploads continue
+            the next time you open it.
+        </li>
+    </ul>
+    <p>
+        When it matters, keep the app open until My Clips shows every clip as
+        uploaded.
+    </p>
+
+    <h3>If Your Google Drive Fills Up</h3>
+    <p>
+        If your Drive fills up while you're recording, the people you notify
+        get an email saying so. Your Drive and Gmail share the same Google
+        storage, so the app warns them earlier, when you have under 1 GB
+        left, while your Gmail can still send. They get at most one storage
+        email per recording.
+    </p>
+    <p>
+        Recording keeps going. New clips stay on your phone, and the app checks
+        your free space on the same schedule as upload retries: after 5
+        seconds, then twice as long each time, up to every 20 minutes. Once
+        there's room, the waiting clips upload on their own, as long as the
+        phone is on and the app hasn't been closed.
+    </p>
+
+    <h3>Location</h3>
+    <p>
+        With Save location on, the app tracks your position while you record.
+        It saves one point when you start and one more each time a clip ends.
+        These points are written to a file named <code>location.txt</code> in
+        the recording's Drive folder and also kept on your phone. When you
+        play a recording from Drive, the app shows the trail on a map, with
+        a list of the points. Each line in the file has the time, the
+        clip, the coordinates, how accurate the position is (for example,
+        "within 12 m"), and a Google Maps link. The file also includes the
+        address where you started.
+    </p>
+    <p>
+        <strong>Locations can be wrong.</strong> They come from your phone's
+        GPS, Wi-Fi and cell signal, which can be off by a lot indoors,
+        underground or among tall buildings. If a position is only accurate to
+        more than 100 m, the app gives the general area instead of a street
+        address (for example, "Near Boston, MA (within about 2 km)"). If the
+        phone hasn't had a fresh position in the last 30 seconds, the app uses
+        the last one it knew and marks it as "last known position", which may
+        not be where you are now.
+    </p>
+    <p>
+        If you turn on Precise Location (iPhone) or precise location (Android)
+        for Just Capture, your phone can give it more accurate positions.
+    </p>
+
+    <h3>Deleting Recordings</h3>
+    <p>
+        Deleting a recording in My Clips removes it from your phone only. Its
+        folder on Google Drive, including the clips and the location file,
+        stays there and keeps the same sharing setting. To remove it from
+        Drive, delete the folder in Google Drive. Just Capture never deletes
+        anything from your Drive.
     </p>
 
     <h2>Features</h2>
