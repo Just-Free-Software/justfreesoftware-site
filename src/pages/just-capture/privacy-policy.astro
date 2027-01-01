@@ -5,7 +5,7 @@ import Layout from "../../layouts/Layout.astro";
 <Layout title="Just Capture Privacy Policy">
     <h1>Just Capture Privacy Policy</h1>
     <p>
-        <em>Last updated: November 19, 2026</em>
+        <em>Last updated: December 26, 2026</em>
     </p>
 
     <p>
@@ -27,8 +27,8 @@ import Layout from "../../layouts/Layout.astro";
         </li>
         <li>
             <strong>
-                If the App emails people about a recording, it sets that
-                recording's Drive folder to "Anyone with the link".
+                If email notifications are set up when you record, the App sets
+                that recording's Drive folder to "Anyone with the link".
             </strong>{" "}
             Anyone who has the link can view the recording and, if "Save location"
             is on, a trail of where you were during it. Otherwise, the folder stays private.
@@ -99,8 +99,10 @@ uploaded as a file called <code>location.txt</code> to the recording's
     <p>
         The trail stays on your device until you delete the recording or the App, and
         stays in Google Drive until you delete it there. The App doesn't add your
-        location to your video files. If you open a saved location in the App, it's
-        sent to Google Maps.
+        location to your video files. When you play a recording from Drive that has
+        a trail, the App shows it on a map, which loads map images for that area
+        from Apple Maps on iPhone and Google Maps on Android. If you open a saved
+        location in the App, it's sent to Google Maps.
     </p>
 
     <h2>Google Account Data</h2>
@@ -117,8 +119,8 @@ uploaded as a file called <code>location.txt</code> to the recording's
         <li>
             <strong>
                 Name and profile photo (<code>userinfo.profile</code>)
-            </strong>: used to tell recipients who started recording. On iPhone,
-            also used to show which account is signed in.
+            </strong>: used to tell recipients who started
+            recording, and to show which account is signed in.
         </li>
         <li>
             <strong>
@@ -139,9 +141,10 @@ uploaded as a file called <code>location.txt</code> to the recording's
     <p>
         The App's communication with Google takes place directly between your
         device and Google, over encrypted connections. We don't receive or store
-        your Google data or sign-in tokens. Your tokens are stored on your device:
-        on iPhone by Google's sign-in library, and on Android in the App's private
-        storage.
+        your Google data or sign-in tokens. Your tokens are kept on your device by
+        Google's own software: its sign-in library on iPhone, and Google Play
+        services on Android. The App itself saves your account's email address and
+        name and, on Android, a link to your profile photo, until you sign out.
     </p>
     <p>
         We use Google user data only to provide the App features described in this
@@ -162,10 +165,12 @@ uploaded as a file called <code>location.txt</code> to the recording's
     <p>
         When you start a recording, the App creates a private folder in your Google
         Drive. If email notifications are on and you've added recipients, the App
-        sets the folder to "Anyone with the link" with view-only access when it
-        emails them. Clips in the folder inherit this setting, so recipients can
-        watch without requesting access. <strong>If no email is sent about a
-        recording, the App leaves its folder private.</strong>
+        sets the folder to "Anyone with the link" with view-only access as it
+        prepares the email, so that the link works when it arrives. Clips in the
+        folder inherit this setting, so recipients can watch without requesting
+        access. <strong>This means the folder can be shared even if the email is
+        delayed or never sent.</strong> If notifications are off or you have no
+        recipients, the App leaves the folder private.
     </p>
     <p>
         Once a folder is shared, anyone who has the link can view and download the
@@ -184,16 +189,16 @@ uploaded as a file called <code>location.txt</code> to the recording's
     <h2>Notification Emails</h2>
     <p>
         If you turn on email notifications and add recipients, the App sends them
-        an email from your Gmail account when you start a recording. A second email
-        may follow if the first was sent before the Drive link was ready, or if
-        your Drive runs out of storage.
+        an email from your Gmail account when you start a recording. Another
+        email may follow if the first was sent before the Drive link was ready, and
+        another if your Drive is full or has less than 1 GB left.
     </p>
     <p>
         Emails come from your Gmail address. Depending on your settings, they may
         include your subject and message, the recording's start time, your
-        location, and the Drive link. On iPhone, the subject may also include your
-        name or email address. Once sent, emails are under the control of the
-        recipients and their email providers.
+        location, and the Drive link. The subject may also include your
+        name or email address, including in emails about Drive storage. Once sent,
+        emails are under the control of the recipients and their email providers.
     </p>
     <p>
         Please make sure the people you add are happy to receive these emails.
@@ -201,11 +206,20 @@ uploaded as a file called <code>location.txt</code> to the recording's
 
     <h2>Folders Shared With You</h2>
     <p>
-        In the Shared tab on iPhone, or the Watch tab on Android, you can paste a
+        In the Watch tab, you can paste a
         link to a Drive folder that someone else shared. The App downloads its clips from Google to your phone for replay and
         saves the folder's name and ID on your device. These requests use the App's
         Google API key rather than your Google account. Google can see the request,
         including your device's network address.
+    </p>
+
+    <h2>Connection Checks</h2>
+    <p>
+        On iPhone, when clips or emails are waiting, the App may ask iOS to make a
+        small request to a Google address (<code>gstatic.com</code>) so that it can
+        resume when there's a connection. The request contains none of your
+        recordings or account details, but Google can see your device's network
+        address.
     </p>
 
     <h2>Information Stored on Your Device</h2>
@@ -219,7 +233,11 @@ uploaded as a file called <code>location.txt</code> to the recording's
         </li>
         <li>Recipient email addresses, email subject and message</li>
         <li>Notification emails, including any location they contain</li>
-        <li>Folders you've added to the Shared or Watch tab</li>
+        <li>Folders you've added to the Watch tab</li>
+        <li>
+            Your Google account's email address and name and, on Android, a link
+            to your profile photo
+        </li>
         <li>Your settings</li>
     </ul>
     <p>
@@ -235,12 +253,12 @@ uploaded as a file called <code>location.txt</code> to the recording's
     <ul>
         <li>
             <strong>Google</strong> (Sign-In, Drive, Gmail and, on Android, address
-            lookup, Google Play, and Android):{" "}
+            lookup, maps, Google Play, and Android):{" "}
             <a href="https://policies.google.com/privacy">Google Privacy Policy</a>
         </li>
         <li>
-            <strong>Apple</strong> (on iPhone: address lookup through its maps
-            service, App Store, and iOS):{" "}
+            <strong>Apple</strong> (on iPhone: address lookup and maps through its
+            maps service, App Store, and iOS):{" "}
             <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>
         </li>
     </ul>
@@ -260,8 +278,11 @@ uploaded as a file called <code>location.txt</code> to the recording's
     <ul>
         <li>
             <strong>On your phone</strong>: delete a recording in the App's My Clips
-            tab to remove its clips and any pending uploads or emails. Removing a
-            folder from the Shared or Watch tab deletes its downloaded clips. Uninstalling
+            tab to remove its recorded clips and any pending uploads or emails. If
+            you replayed that recording from Google Drive, the copy downloaded for
+            replay stays in the App's cache until your phone clears it or you
+            uninstall the App. Removing a folder from the Watch tab deletes its
+            downloaded clips. Uninstalling
             the App removes the App's data from your phone.
         </li>
         <li>
